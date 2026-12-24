@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="xterm.css">
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #1e1e1e; }
+    #term { position: absolute; top: 4px; left: 8px; right: 0; bottom: 0; }
+  </style>
+  <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+  <script src="xterm.js"></script>
+  <script src="addon-fit.js"></script>
+</head>
+<body>
+<div id="term"></div>
+<script>
+  const term = new Terminal({
+    cursorBlink: true,
+    fontFamily: "'DejaVu Sans Mono', 'Cascadia Mono', Consolas, 'Liberation Mono', monospace",
+    fontSize: 13,
+    scrollback: 5000,
+    convertEol: false,
+    theme: { background: '#1e1e1e', foreground: '#cccccc' },
+  });
+  const fit = new FitAddon.FitAddon();
+  term.loadAddon(fit);
+  term.open(document.getElementById('term'));
+  let bridge = null;
+
+  function doFit() { try { fit.fit(); } catch (e) {} }
+  new ResizeObserver(doFit).observe(document.getElementById('term'));
+  doFit();
+
+  // Ctrl+Shift+C copies the selection, Ctrl+Shift+V pastes (Ctrl+C stays "stop program").
+  term.attachCustomKeyEventHandler(e => {
+    if (e.type !== 'keydown' || !e.ctrlKey || !e.shiftKey) return true;
+    if (e.code === 'KeyC') { const s = term.getSelection(); if (s && bridge) bridge.copy(s); return false; }
+    if (e.code === 'KeyV') { if (bridge) bridge.paste(); return false; }
+    return true;
+  });
+
+  window.pyterm = {
+    write(text) { term.write(text); },
+    clear() { term.clear(); },
+    focus() { term.focus(); },
+    setTheme(bg, fg, cursor, selection) {
+      term.options.theme = { background: bg, foreground: fg, cursor: cursor, selectionBackground: selection };
+      document.body.style.background = bg;
+    },
+    setFontSize(size) { term.options.fontSize = size; doFit(); },
+    line(i) { const l = term.buffer.active.getLine(i); return l ? l.translateToString(true) : null; },
+    text() {
+      const b = term.buffer.active, out = [];
+      for (let i = 0; i < b.length; i++) out.push(b.getLine(i).translateToString(true));
+      return out.join('\n').replace(/\n+$/, '');
+    },
+  };
+
+  new QWebChannel(qt.webChannelTransport, channel => {
+    bridge = channel.objects.bridge;
+    term.onData(data => bridge.input(data));
+    term.onResize(size => bridge.resized(size.cols, size.rows));
+    bridge.ready(term.cols, term.rows);
+  });
+</script>
+</body>
+</html>

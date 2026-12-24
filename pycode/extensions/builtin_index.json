@@ -1,0 +1,2239 @@
+{
+  "schema": 1,
+  "name": "Py Design Studio Official Extensions",
+  "publisher": "Wolfman-OG",
+  "updated": "2026-12-20",
+  "quick_picks": {
+    "Web Developer": [
+      "javascript",
+      "nodejs",
+      "typescript",
+      "react",
+      "vue",
+      "php",
+      "composer",
+      "laravel"
+    ],
+    "Desktop / Systems": [
+      "python",
+      "c-cpp",
+      "cmake",
+      "qt",
+      "csharp",
+      "dotnet",
+      "java",
+      "jdk",
+      "qt-designer"
+    ],
+    "Full Stack": [
+      "python",
+      "django",
+      "javascript",
+      "nodejs",
+      "react",
+      "php",
+      "laravel",
+      "docker"
+    ],
+    "Low-level & Legacy": [
+      "c-cpp",
+      "assembly",
+      "cobol"
+    ]
+  },
+  "extensions": [
+    {
+      "schema": 1,
+      "id": "assembly",
+      "name": "Assembly (NASM)",
+      "version": "1.1.0",
+      "category": "Languages",
+      "publisher": "Wolfman-OG",
+      "description": "x86-64 assembly with the NASM assembler. Each OS needs its own source; Py Design Studio provides templates per target.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 5,
+        "disk_mb": 15
+      },
+      "language": {
+        "provides": [
+          "assembly"
+        ],
+        "monaco": "nasm",
+        "file_types": [
+          ".asm",
+          ".s",
+          ".nasm"
+        ]
+      },
+      "detect": {
+        "file_types": [
+          ".asm",
+          ".nasm"
+        ]
+      },
+      "toolchain": {
+        "check": {
+          "all": "nasm -v"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "nasm",
+              "binutils"
+            ],
+            "dnf": [
+              "nasm",
+              "binutils"
+            ]
+          },
+          "windows": {
+            "winget": [
+              "NASM.NASM"
+            ]
+          },
+          "macos": {
+            "brew": [
+              "nasm"
+            ]
+          }
+        },
+        "manual_url": "https://www.nasm.us/"
+      },
+      "recommends": [
+        "debug-gdb"
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "c-cpp",
+      "name": "C / C++",
+      "version": "1.1.0",
+      "category": "Languages",
+      "publisher": "Wolfman-OG",
+      "description": "C and C++ support with the GCC compiler and gdb debugger (MinGW-w64 on Windows, Xcode tools on macOS).",
+      "dependencies": [],
+      "size": {
+        "download_mb": 150,
+        "disk_mb": 600
+      },
+      "language": {
+        "provides": [
+          "c",
+          "cpp"
+        ],
+        "monaco": "cpp",
+        "file_types": [
+          ".c",
+          ".h",
+          ".cpp",
+          ".cc",
+          ".cxx",
+          ".hpp",
+          ".hh",
+          ".hxx"
+        ]
+      },
+      "detect": {
+        "files": [
+          "CMakeLists.txt",
+          "Makefile",
+          "meson.build"
+        ],
+        "file_types": [
+          ".c",
+          ".cpp",
+          ".cc",
+          ".cxx"
+        ]
+      },
+      "toolchain": {
+        "check": {
+          "all": "g++ --version"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "build-essential",
+              "gdb"
+            ],
+            "dnf": [
+              "gcc",
+              "gcc-c++",
+              "gdb",
+              "make"
+            ]
+          },
+          "windows": {
+            "winget": [
+              "BrechtSanders.WinLibs.POSIX.UCRT"
+            ]
+          },
+          "macos": {
+            "script": "xcode-select --install"
+          }
+        },
+        "manual_url": "https://www.mingw-w64.org/downloads/"
+      },
+      "recommends": [
+        "lsp-clangd",
+        "debug-gdb"
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "csharp",
+      "name": "C#",
+      "version": "1.1.0",
+      "category": "Languages",
+      "publisher": "Wolfman-OG",
+      "description": "C# support using the .NET SDK. GUI apps use Avalonia so they run on Windows, Linux and macOS.",
+      "dependencies": [
+        "dotnet"
+      ],
+      "size": {
+        "download_mb": 1,
+        "disk_mb": 5
+      },
+      "language": {
+        "provides": [
+          "csharp"
+        ],
+        "monaco": "csharp",
+        "file_types": [
+          ".cs",
+          ".csx"
+        ]
+      },
+      "detect": {
+        "file_types": [
+          ".cs",
+          ".csproj",
+          ".sln"
+        ]
+      },
+      "recommends": [
+        "lsp-csharp",
+        "debug-netcoredbg"
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "cobol",
+      "name": "COBOL",
+      "version": "1.1.0",
+      "category": "Languages",
+      "publisher": "Wolfman-OG",
+      "description": "COBOL support with the GnuCOBOL compiler.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 10,
+        "disk_mb": 40
+      },
+      "language": {
+        "provides": [
+          "cobol"
+        ],
+        "monaco": "cobol",
+        "file_types": [
+          ".cob",
+          ".cbl",
+          ".cpy"
+        ]
+      },
+      "detect": {
+        "file_types": [
+          ".cob",
+          ".cbl"
+        ]
+      },
+      "toolchain": {
+        "check": {
+          "all": "cobc --version"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "gnucobol"
+            ],
+            "dnf": [
+              "gnucobol"
+            ]
+          },
+          "macos": {
+            "brew": [
+              "gnucobol"
+            ]
+          }
+        },
+        "manual_url": "https://gnucobol.sourceforge.io/"
+      },
+      "recommends": [
+        "debug-gdb"
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "go",
+      "name": "Go",
+      "version": "1.1.0",
+      "category": "Languages",
+      "publisher": "Wolfman-OG",
+      "description": "Go language support with the Go toolchain.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 70,
+        "disk_mb": 250
+      },
+      "language": {
+        "provides": [
+          "go"
+        ],
+        "monaco": "go",
+        "file_types": [
+          ".go"
+        ]
+      },
+      "detect": {
+        "files": [
+          "go.mod"
+        ],
+        "file_types": [
+          ".go"
+        ]
+      },
+      "toolchain": {
+        "check": {
+          "all": "go version"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "golang-go"
+            ],
+            "dnf": [
+              "golang"
+            ]
+          },
+          "windows": {
+            "winget": [
+              "GoLang.Go"
+            ]
+          },
+          "macos": {
+            "brew": [
+              "go"
+            ]
+          }
+        },
+        "manual_url": "https://go.dev/dl/"
+      },
+      "recommends": [
+        "lsp-go"
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "java",
+      "name": "Java",
+      "version": "1.1.0",
+      "category": "Languages",
+      "publisher": "Wolfman-OG",
+      "description": "Java support using the OpenJDK (Temurin) development kit.",
+      "dependencies": [
+        "jdk"
+      ],
+      "size": {
+        "download_mb": 1,
+        "disk_mb": 5
+      },
+      "language": {
+        "provides": [
+          "java"
+        ],
+        "monaco": "java",
+        "file_types": [
+          ".java"
+        ]
+      },
+      "detect": {
+        "files": [
+          "pom.xml",
+          "build.gradle",
+          "build.gradle.kts"
+        ],
+        "file_types": [
+          ".java"
+        ]
+      },
+      "recommends": [
+        "lsp-java"
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "javascript",
+      "name": "JavaScript",
+      "version": "1.1.0",
+      "category": "Languages",
+      "publisher": "Wolfman-OG",
+      "description": "JavaScript support with full smart suggestions. Runs on Node.js.",
+      "dependencies": [
+        "nodejs"
+      ],
+      "size": {
+        "download_mb": 1,
+        "disk_mb": 5
+      },
+      "language": {
+        "provides": [
+          "javascript"
+        ],
+        "monaco": "javascript",
+        "file_types": [
+          ".js",
+          ".mjs",
+          ".cjs"
+        ]
+      },
+      "detect": {
+        "file_types": [
+          ".js",
+          ".mjs",
+          ".cjs"
+        ]
+      },
+      "recommends": [
+        "lsp-typescript"
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "php",
+      "name": "PHP",
+      "version": "1.1.0",
+      "category": "Languages",
+      "publisher": "Wolfman-OG",
+      "description": "PHP support with the PHP command-line interpreter.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 25,
+        "disk_mb": 90
+      },
+      "language": {
+        "provides": [
+          "php"
+        ],
+        "monaco": "php",
+        "file_types": [
+          ".php"
+        ]
+      },
+      "detect": {
+        "files": [
+          "composer.json"
+        ],
+        "file_types": [
+          ".php"
+        ]
+      },
+      "toolchain": {
+        "check": {
+          "all": "php --version"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "php-cli"
+            ],
+            "dnf": [
+              "php-cli"
+            ]
+          },
+          "windows": {
+            "winget": [
+              "PHP.PHP.8.3"
+            ]
+          },
+          "macos": {
+            "brew": [
+              "php"
+            ]
+          }
+        },
+        "manual_url": "https://www.php.net/downloads"
+      },
+      "recommends": [
+        "lsp-php"
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "python",
+      "name": "Python",
+      "version": "1.1.0",
+      "category": "Languages",
+      "publisher": "Wolfman-OG",
+      "description": "Python language support: syntax colouring, project templates and the Python interpreter.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 30,
+        "disk_mb": 120
+      },
+      "language": {
+        "provides": [
+          "python"
+        ],
+        "monaco": "python",
+        "file_types": [
+          ".py",
+          ".pyw"
+        ]
+      },
+      "detect": {
+        "files": [
+          "requirements.txt",
+          "pyproject.toml",
+          "setup.py",
+          "Pipfile"
+        ],
+        "file_types": [
+          ".py"
+        ]
+      },
+      "toolchain": {
+        "check": {
+          "all": "python3 --version",
+          "windows": "python --version"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "python3",
+              "python3-pip",
+              "python3-venv"
+            ],
+            "dnf": [
+              "python3",
+              "python3-pip"
+            ]
+          },
+          "windows": {
+            "winget": [
+              "Python.Python.3.12"
+            ]
+          },
+          "macos": {
+            "brew": [
+              "python"
+            ]
+          }
+        },
+        "manual_url": "https://www.python.org/downloads/"
+      },
+      "recommends": [
+        "lsp-python"
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "rust",
+      "name": "Rust",
+      "version": "1.1.0",
+      "category": "Languages",
+      "publisher": "Wolfman-OG",
+      "description": "Rust language support with rustc and Cargo.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 250,
+        "disk_mb": 900
+      },
+      "language": {
+        "provides": [
+          "rust"
+        ],
+        "monaco": "rust",
+        "file_types": [
+          ".rs"
+        ]
+      },
+      "detect": {
+        "files": [
+          "Cargo.toml"
+        ],
+        "file_types": [
+          ".rs"
+        ]
+      },
+      "toolchain": {
+        "check": {
+          "all": "cargo --version"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "rustc",
+              "cargo"
+            ],
+            "dnf": [
+              "rust",
+              "cargo"
+            ]
+          },
+          "windows": {
+            "winget": [
+              "Rustlang.Rustup"
+            ]
+          },
+          "macos": {
+            "brew": [
+              "rust"
+            ]
+          }
+        },
+        "manual_url": "https://www.rust-lang.org/tools/install"
+      },
+      "recommends": [
+        "lsp-rust"
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "typescript",
+      "name": "TypeScript",
+      "version": "1.1.0",
+      "category": "Languages",
+      "publisher": "Wolfman-OG",
+      "description": "TypeScript support. Uses the TypeScript compiler from npm.",
+      "dependencies": [
+        "nodejs"
+      ],
+      "size": {
+        "download_mb": 25,
+        "disk_mb": 80
+      },
+      "language": {
+        "provides": [
+          "typescript"
+        ],
+        "monaco": "typescript",
+        "file_types": [
+          ".ts",
+          ".tsx"
+        ]
+      },
+      "detect": {
+        "files": [
+          "tsconfig.json"
+        ],
+        "file_types": [
+          ".ts",
+          ".tsx"
+        ]
+      },
+      "toolchain": {
+        "check": {
+          "all": "tsc --version",
+          "windows": "tsc.cmd --version"
+        },
+        "install": {
+          "linux": {
+            "script": "npm install -g typescript --prefix \"$HOME/.local\""
+          },
+          "windows": {
+            "script": "npm install -g typescript"
+          },
+          "macos": {
+            "script": "npm install -g typescript"
+          }
+        },
+        "manual_url": "https://www.typescriptlang.org/download"
+      },
+      "recommends": [
+        "lsp-typescript"
+      ]
+    },
+    {
+      "schema": 1,
+      "id": "dotnet",
+      "name": ".NET SDK",
+      "version": "1.0.0",
+      "category": "Runtimes",
+      "publisher": "Wolfman-OG",
+      "description": "The .NET 8 SDK, needed for C# projects.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 200,
+        "disk_mb": 800
+      },
+      "detect": {
+        "file_types": [
+          ".csproj",
+          ".sln",
+          ".fsproj"
+        ]
+      },
+      "toolchain": {
+        "check": {
+          "all": "dotnet --version"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "dotnet-sdk-8.0"
+            ],
+            "dnf": [
+              "dotnet-sdk-8.0"
+            ]
+          },
+          "windows": {
+            "winget": [
+              "Microsoft.DotNet.SDK.8"
+            ]
+          },
+          "macos": {
+            "brew_cask": [
+              "dotnet-sdk"
+            ]
+          }
+        },
+        "manual_url": "https://dotnet.microsoft.com/download"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "bun",
+      "name": "Bun",
+      "version": "1.0.0",
+      "category": "Runtimes",
+      "publisher": "Wolfman-OG",
+      "description": "Bun: a fast JavaScript runtime that can compile apps into single executables for other operating systems.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 40,
+        "disk_mb": 100
+      },
+      "detect": {
+        "files": [
+          "bun.lockb",
+          "bun.lock",
+          "bunfig.toml"
+        ]
+      },
+      "toolchain": {
+        "check": {
+          "all": "bun --version"
+        },
+        "install": {
+          "linux": {
+            "script": "curl -fsSL https://bun.sh/install | bash"
+          },
+          "windows": {
+            "winget": [
+              "Oven-sh.Bun"
+            ]
+          },
+          "macos": {
+            "brew": [
+              "oven-sh/bun/bun"
+            ]
+          }
+        },
+        "manual_url": "https://bun.sh/"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "deno",
+      "name": "Deno",
+      "version": "1.0.0",
+      "category": "Runtimes",
+      "publisher": "Wolfman-OG",
+      "description": "Deno: a secure JavaScript/TypeScript runtime with built-in tooling.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 40,
+        "disk_mb": 110
+      },
+      "detect": {
+        "files": [
+          "deno.json",
+          "deno.jsonc"
+        ]
+      },
+      "toolchain": {
+        "check": {
+          "all": "deno --version"
+        },
+        "install": {
+          "linux": {
+            "script": "curl -fsSL https://deno.land/install.sh | sh"
+          },
+          "windows": {
+            "winget": [
+              "DenoLand.Deno"
+            ]
+          },
+          "macos": {
+            "brew": [
+              "deno"
+            ]
+          }
+        },
+        "manual_url": "https://deno.com/"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "jdk",
+      "name": "Java JDK 21",
+      "version": "1.0.0",
+      "category": "Runtimes",
+      "publisher": "Wolfman-OG",
+      "description": "OpenJDK 21 (Eclipse Temurin on Windows and macOS), needed for Java projects.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 190,
+        "disk_mb": 330
+      },
+      "toolchain": {
+        "check": {
+          "all": "javac -version"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "openjdk-21-jdk"
+            ],
+            "dnf": [
+              "java-21-openjdk-devel"
+            ]
+          },
+          "windows": {
+            "winget": [
+              "EclipseAdoptium.Temurin.21.JDK"
+            ]
+          },
+          "macos": {
+            "brew": [
+              "openjdk@21"
+            ]
+          }
+        },
+        "manual_url": "https://adoptium.net/"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "nodejs",
+      "name": "Node.js",
+      "version": "1.0.0",
+      "category": "Runtimes",
+      "publisher": "Wolfman-OG",
+      "description": "The Node.js JavaScript runtime with npm.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 30,
+        "disk_mb": 110
+      },
+      "detect": {
+        "files": [
+          "package.json"
+        ]
+      },
+      "toolchain": {
+        "check": {
+          "all": "node --version"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "nodejs",
+              "npm"
+            ],
+            "dnf": [
+              "nodejs",
+              "npm"
+            ]
+          },
+          "windows": {
+            "winget": [
+              "OpenJS.NodeJS.LTS"
+            ]
+          },
+          "macos": {
+            "brew": [
+              "node"
+            ]
+          }
+        },
+        "manual_url": "https://nodejs.org/en/download"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "django",
+      "name": "Django",
+      "version": "1.0.0",
+      "category": "Frameworks",
+      "publisher": "Wolfman-OG",
+      "description": "Django web framework for Python. Installed per project in a virtual environment.",
+      "dependencies": [
+        "python"
+      ],
+      "size": {
+        "download_mb": 0,
+        "disk_mb": 1
+      },
+      "detect": {
+        "files": [
+          "manage.py"
+        ],
+        "contains": {
+          "requirements.txt": [
+            "django"
+          ],
+          "pyproject.toml": [
+            "django"
+          ]
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "flask",
+      "name": "Flask",
+      "version": "1.0.0",
+      "category": "Frameworks",
+      "publisher": "Wolfman-OG",
+      "description": "Flask web framework for Python. Installed per project in a virtual environment.",
+      "dependencies": [
+        "python"
+      ],
+      "size": {
+        "download_mb": 0,
+        "disk_mb": 1
+      },
+      "detect": {
+        "contains": {
+          "requirements.txt": [
+            "flask"
+          ],
+          "pyproject.toml": [
+            "flask"
+          ]
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "javafx",
+      "name": "JavaFX",
+      "version": "1.0.0",
+      "category": "Frameworks",
+      "publisher": "Wolfman-OG",
+      "description": "JavaFX (OpenJFX) for Java desktop apps with .fxml forms. Py Design Studio adds it to Java builds automatically. Linux: the openjfx package; Windows/macOS: the OpenJFX SDK in Py Design Studio's tools folder.",
+      "dependencies": [
+        "java"
+      ],
+      "size": {
+        "download_mb": 50,
+        "disk_mb": 120
+      },
+      "detect": {
+        "file_types": [
+          ".fxml"
+        ],
+        "contains": {
+          "pom.xml": [
+            "javafx"
+          ],
+          "build.gradle": [
+            "javafx"
+          ]
+        }
+      },
+      "toolchain": {
+        "check": {
+          "linux": "test -f /usr/share/openjfx/lib/javafx.controls.jar",
+          "windows": "cmd /c if exist {tools}\\javafx-sdk\\lib\\javafx.controls.jar (exit 0) else (exit 1)",
+          "macos": "test -f {tools}/javafx-sdk/lib/javafx.controls.jar"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "openjfx"
+            ],
+            "dnf": [
+              "openjfx"
+            ]
+          },
+          "windows": {
+            "script": "mkdir {tools} 2>nul & curl -fL -o %TEMP%\\javafx.zip https://download2.gluonhq.com/openjfx/21.0.5/openjfx-21.0.5_windows-x64_bin-sdk.zip && tar -xf %TEMP%\\javafx.zip -C {tools} && move {tools}\\javafx-sdk-21.0.5 {tools}\\javafx-sdk"
+          },
+          "macos": {
+            "script": "mkdir -p {tools} && cd {tools} && curl -fL -o /tmp/javafx.zip https://download2.gluonhq.com/openjfx/21.0.5/openjfx-21.0.5_osx-$(uname -m | sed 's/arm64/aarch64/;s/x86_64/x64/')_bin-sdk.zip && rm -rf javafx-sdk javafx-sdk-21.0.5 && unzip -q /tmp/javafx.zip && mv javafx-sdk-21.0.5 javafx-sdk"
+          }
+        },
+        "manual_url": "https://openjfx.io/"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "laravel",
+      "name": "Laravel",
+      "version": "1.0.0",
+      "category": "Frameworks",
+      "publisher": "Wolfman-OG",
+      "description": "Laravel PHP framework. Uses Composer for packages.",
+      "dependencies": [
+        "php",
+        "composer"
+      ],
+      "size": {
+        "download_mb": 0,
+        "disk_mb": 1
+      },
+      "detect": {
+        "files": [
+          "artisan"
+        ],
+        "contains": {
+          "composer.json": [
+            "laravel/framework"
+          ]
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "qt",
+      "name": "Qt 6 (C++)",
+      "version": "1.0.0",
+      "category": "Frameworks",
+      "publisher": "Wolfman-OG",
+      "description": "Qt 6 for C++ desktop apps, used by Py Design Studio's C++ GUI template. Built with CMake.",
+      "dependencies": [
+        "c-cpp",
+        "cmake"
+      ],
+      "size": {
+        "download_mb": 60,
+        "disk_mb": 300
+      },
+      "detect": {
+        "contains": {
+          "CMakeLists.txt": [
+            "Qt6",
+            "Qt5"
+          ]
+        }
+      },
+      "toolchain": {
+        "check": {
+          "all": "qmake6 --version",
+          "macos": "qmake --version"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "qt6-base-dev"
+            ],
+            "dnf": [
+              "qt6-qtbase-devel"
+            ]
+          },
+          "macos": {
+            "brew": [
+              "qt"
+            ]
+          }
+        },
+        "manual_url": "https://www.qt.io/download-qt-installer-oss"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "react",
+      "name": "React",
+      "version": "1.0.0",
+      "category": "Frameworks",
+      "publisher": "Wolfman-OG",
+      "description": "React web apps. Packages are installed per project with npm, so nothing system-wide is needed.",
+      "dependencies": [
+        "javascript",
+        "nodejs"
+      ],
+      "size": {
+        "download_mb": 0,
+        "disk_mb": 1
+      },
+      "detect": {
+        "contains": {
+          "package.json": [
+            "\"react\""
+          ]
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "spring-boot",
+      "name": "Spring Boot",
+      "version": "1.0.0",
+      "category": "Frameworks",
+      "publisher": "Wolfman-OG",
+      "description": "Spring Boot for Java. Dependencies are handled per project by Maven or Gradle.",
+      "dependencies": [
+        "java",
+        "jdk"
+      ],
+      "size": {
+        "download_mb": 0,
+        "disk_mb": 1
+      },
+      "detect": {
+        "contains": {
+          "pom.xml": [
+            "spring-boot"
+          ],
+          "build.gradle": [
+            "spring-boot"
+          ],
+          "build.gradle.kts": [
+            "spring-boot"
+          ]
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "vue",
+      "name": "Vue",
+      "version": "1.0.0",
+      "category": "Frameworks",
+      "publisher": "Wolfman-OG",
+      "description": "Vue.js web apps. Packages are installed per project with npm.",
+      "dependencies": [
+        "javascript",
+        "nodejs"
+      ],
+      "size": {
+        "download_mb": 0,
+        "disk_mb": 1
+      },
+      "detect": {
+        "file_types": [
+          ".vue"
+        ],
+        "contains": {
+          "package.json": [
+            "\"vue\""
+          ]
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "appimagetool",
+      "name": "appimagetool (AppImage builder)",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "Builds AppImages (single-file Linux apps) in Build \u2192 Package\u2026. Downloaded from the official AppImage project on GitHub into ~/.local/bin.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 15,
+        "disk_mb": 15
+      },
+      "toolchain": {
+        "check": {
+          "all": "appimagetool --version"
+        },
+        "install": {
+          "linux": {
+            "script": "mkdir -p \"$HOME/.local/bin\" && curl -fL -o \"$HOME/.local/bin/appimagetool\" https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage && chmod +x \"$HOME/.local/bin/appimagetool\""
+          }
+        },
+        "manual_url": "https://github.com/AppImage/appimagetool/releases"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "lsp-clangd",
+      "name": "C / C++ Language Server (clangd)",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "Smart completion, hover help, go to definition, rename and live error checking for C and C++ using clangd. CMake projects are understood automatically (Py Design Studio exports compile_commands.json).",
+      "dependencies": [
+        "c-cpp"
+      ],
+      "size": {
+        "download_mb": 40,
+        "disk_mb": 150
+      },
+      "toolchain": {
+        "check": {
+          "all": "clangd --version",
+          "macos": "xcrun --find clangd"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "clangd"
+            ],
+            "dnf": [
+              "clang-tools-extra"
+            ]
+          },
+          "windows": {
+            "winget": [
+              "LLVM.LLVM"
+            ]
+          }
+        },
+        "manual_url": "https://clangd.llvm.org/installation"
+      },
+      "provides": {
+        "lsp": {
+          "languages": [
+            "c",
+            "cpp"
+          ],
+          "command": {
+            "all": [
+              "clangd",
+              "--background-index",
+              "--header-insertion=never"
+            ],
+            "macos": [
+              "xcrun",
+              "clangd",
+              "--background-index",
+              "--header-insertion=never"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "debug-netcoredbg",
+      "name": "C# Debugger (netcoredbg)",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "Breakpoints, stepping, variables and call stack for .NET programs using Samsung's open-source netcoredbg. Unpacked into Py Design Studio's tools folder.",
+      "dependencies": [
+        "csharp"
+      ],
+      "size": {
+        "download_mb": 15,
+        "disk_mb": 50
+      },
+      "toolchain": {
+        "check": {
+          "all": "{tools}/netcoredbg/netcoredbg --version",
+          "windows": "{tools}\\netcoredbg\\netcoredbg.exe --version"
+        },
+        "install": {
+          "linux": {
+            "script": "mkdir -p {tools} && curl -fL https://github.com/Samsung/netcoredbg/releases/latest/download/netcoredbg-linux-amd64.tar.gz | tar xz -C {tools}"
+          },
+          "macos": {
+            "script": "mkdir -p {tools} && curl -fL https://github.com/Samsung/netcoredbg/releases/latest/download/netcoredbg-osx-amd64.tar.gz | tar xz -C {tools}"
+          },
+          "windows": {
+            "script": "powershell -NoProfile -Command \"New-Item -ItemType Directory -Force {tools} | Out-Null; Invoke-WebRequest https://github.com/Samsung/netcoredbg/releases/latest/download/netcoredbg-win64.zip -OutFile $env:TEMP\\netcoredbg.zip; Expand-Archive -Force $env:TEMP\\netcoredbg.zip {tools}\""
+          }
+        },
+        "manual_url": "https://github.com/Samsung/netcoredbg/releases"
+      },
+      "provides": {
+        "debug": {
+          "type": "netcoredbg",
+          "languages": [
+            "csharp"
+          ],
+          "adapter": {
+            "all": [
+              "{tools}/netcoredbg/netcoredbg",
+              "--interpreter=vscode"
+            ],
+            "windows": [
+              "{tools}\\netcoredbg\\netcoredbg.exe",
+              "--interpreter=vscode"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "lsp-csharp",
+      "name": "C# Language Server",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "Smart completion, hover help, go to definition, rename and live error checking for C# using csharp-ls (installed as a .NET global tool).",
+      "dependencies": [
+        "csharp"
+      ],
+      "size": {
+        "download_mb": 30,
+        "disk_mb": 120
+      },
+      "toolchain": {
+        "check": {
+          "all": "csharp-ls --version"
+        },
+        "install": {
+          "linux": {
+            "script": "dotnet tool install --global csharp-ls || dotnet tool update --global csharp-ls"
+          },
+          "macos": {
+            "script": "dotnet tool install --global csharp-ls || dotnet tool update --global csharp-ls"
+          },
+          "windows": {
+            "script": "dotnet tool install --global csharp-ls || dotnet tool update --global csharp-ls"
+          }
+        },
+        "manual_url": "https://github.com/razzmatazz/csharp-language-server"
+      },
+      "provides": {
+        "lsp": {
+          "languages": [
+            "csharp"
+          ],
+          "command": {
+            "all": [
+              "csharp-ls"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "cmake",
+      "name": "CMake",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "CMake build system generator for C and C++ projects.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 15,
+        "disk_mb": 60
+      },
+      "detect": {
+        "files": [
+          "CMakeLists.txt"
+        ]
+      },
+      "toolchain": {
+        "check": {
+          "all": "cmake --version"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "cmake"
+            ],
+            "dnf": [
+              "cmake"
+            ]
+          },
+          "windows": {
+            "winget": [
+              "Kitware.CMake"
+            ]
+          },
+          "macos": {
+            "brew": [
+              "cmake"
+            ]
+          }
+        },
+        "manual_url": "https://cmake.org/download/"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "composer",
+      "name": "Composer",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "Composer, the PHP package manager.",
+      "dependencies": [
+        "php"
+      ],
+      "size": {
+        "download_mb": 3,
+        "disk_mb": 5
+      },
+      "detect": {
+        "files": [
+          "composer.json"
+        ]
+      },
+      "toolchain": {
+        "check": {
+          "all": "composer --version"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "composer"
+            ],
+            "dnf": [
+              "composer"
+            ]
+          },
+          "macos": {
+            "brew": [
+              "composer"
+            ]
+          }
+        },
+        "manual_url": "https://getcomposer.org/download/"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "docker",
+      "name": "Docker",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "Docker containers. Installs Docker Engine on Linux and Docker Desktop on Windows and macOS.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 500,
+        "disk_mb": 2000
+      },
+      "detect": {
+        "files": [
+          "Dockerfile",
+          "docker-compose.yml",
+          "compose.yaml",
+          "compose.yml"
+        ]
+      },
+      "toolchain": {
+        "check": {
+          "all": "docker --version"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "docker.io"
+            ],
+            "dnf": [
+              "moby-engine"
+            ]
+          },
+          "windows": {
+            "winget": [
+              "Docker.DockerDesktop"
+            ]
+          },
+          "macos": {
+            "brew_cask": [
+              "docker"
+            ]
+          }
+        },
+        "manual_url": "https://docs.docker.com/get-docker/"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "debug-gdb",
+      "name": "GDB Debugger",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "Breakpoints, stepping, variables and call stack for C, C++, COBOL and Assembly programs, using gdb's built-in debug adapter (gdb 14 or newer; Linux Mint 22 ships gdb 15).",
+      "dependencies": [],
+      "size": {
+        "download_mb": 10,
+        "disk_mb": 40
+      },
+      "toolchain": {
+        "check": {
+          "all": "gdb --version"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "gdb"
+            ],
+            "dnf": [
+              "gdb"
+            ]
+          },
+          "windows": {
+            "winget": [
+              "MSYS2.MSYS2"
+            ]
+          },
+          "macos": {
+            "brew": [
+              "gdb"
+            ]
+          }
+        },
+        "manual_url": "https://www.sourceware.org/gdb/download/"
+      },
+      "provides": {
+        "debug": {
+          "type": "gdb",
+          "languages": [
+            "c",
+            "cpp",
+            "cobol",
+            "assembly"
+          ],
+          "adapter": {
+            "all": [
+              "gdb",
+              "-q",
+              "-i",
+              "dap"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "git",
+      "name": "Git",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "Git version control, needed by Py Design Studio's Source Control panel and GitHub features. Py Design Studio offers it automatically if it's missing.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 40,
+        "disk_mb": 200
+      },
+      "toolchain": {
+        "check": {
+          "all": "git --version"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "git"
+            ],
+            "dnf": [
+              "git"
+            ]
+          },
+          "windows": {
+            "winget": [
+              "Git.Git"
+            ]
+          },
+          "macos": {
+            "script": "xcode-select --install"
+          }
+        },
+        "manual_url": "https://git-scm.com/downloads"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "lsp-go",
+      "name": "Go Language Server (gopls)",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "Smart completion, hover help, go to definition, rename and live error checking for Go using the official gopls server.",
+      "dependencies": [
+        "go"
+      ],
+      "size": {
+        "download_mb": 20,
+        "disk_mb": 80
+      },
+      "toolchain": {
+        "check": {
+          "all": "gopls version"
+        },
+        "install": {
+          "linux": {
+            "script": "go install golang.org/x/tools/gopls@latest"
+          },
+          "macos": {
+            "script": "go install golang.org/x/tools/gopls@latest"
+          },
+          "windows": {
+            "script": "go install golang.org/x/tools/gopls@latest"
+          }
+        },
+        "manual_url": "https://go.dev/gopls/"
+      },
+      "provides": {
+        "lsp": {
+          "languages": [
+            "go"
+          ],
+          "command": {
+            "all": [
+              "gopls"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "lsp-java",
+      "name": "Java Language Server (Eclipse JDT LS)",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "Smart completion, hover help, go to definition, rename and live error checking for Java, Maven and Gradle projects using Eclipse JDT LS. Needs JDK 21 or newer to run.",
+      "dependencies": [
+        "java"
+      ],
+      "size": {
+        "download_mb": 50,
+        "disk_mb": 200
+      },
+      "toolchain": {
+        "check": {
+          "all": "{tools}/jdtls/bin/jdtls --help",
+          "windows": "{tools}\\jdtls\\bin\\jdtls.bat --help"
+        },
+        "install": {
+          "linux": {
+            "script": "mkdir -p {tools}/jdtls && curl -fL https://download.eclipse.org/jdtls/snapshots/jdt-language-server-latest.tar.gz | tar xz -C {tools}/jdtls"
+          },
+          "macos": {
+            "script": "mkdir -p {tools}/jdtls && curl -fL https://download.eclipse.org/jdtls/snapshots/jdt-language-server-latest.tar.gz | tar xz -C {tools}/jdtls"
+          },
+          "windows": {
+            "script": "mkdir {tools}\\jdtls & curl -fL -o %TEMP%\\jdtls.tar.gz https://download.eclipse.org/jdtls/snapshots/jdt-language-server-latest.tar.gz && tar xzf %TEMP%\\jdtls.tar.gz -C {tools}\\jdtls"
+          }
+        },
+        "manual_url": "https://github.com/eclipse-jdtls/eclipse.jdt.ls"
+      },
+      "provides": {
+        "lsp": {
+          "languages": [
+            "java"
+          ],
+          "command": {
+            "all": [
+              "{tools}/jdtls/bin/jdtls",
+              "-data",
+              "{data}"
+            ],
+            "windows": [
+              "{tools}\\jdtls\\bin\\jdtls.bat",
+              "-data",
+              "{data}"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "lsp-typescript",
+      "name": "JavaScript / TypeScript Language Server",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "Smart completion, hover help, go to definition, rename and live error checking for JavaScript and TypeScript using typescript-language-server.",
+      "dependencies": [
+        "nodejs"
+      ],
+      "size": {
+        "download_mb": 25,
+        "disk_mb": 90
+      },
+      "toolchain": {
+        "check": {
+          "all": "{tools}/ts-lsp/node_modules/.bin/typescript-language-server --version",
+          "windows": "{tools}\\ts-lsp\\node_modules\\.bin\\typescript-language-server.cmd --version"
+        },
+        "install": {
+          "linux": {
+            "script": "npm install --silent --prefix {tools}/ts-lsp typescript typescript-language-server"
+          },
+          "macos": {
+            "script": "npm install --silent --prefix {tools}/ts-lsp typescript typescript-language-server"
+          },
+          "windows": {
+            "script": "npm install --silent --prefix {tools}\\ts-lsp typescript typescript-language-server"
+          }
+        },
+        "manual_url": "https://github.com/typescript-language-server/typescript-language-server"
+      },
+      "provides": {
+        "lsp": {
+          "languages": [
+            "javascript",
+            "typescript"
+          ],
+          "command": {
+            "all": [
+              "{tools}/ts-lsp/node_modules/.bin/typescript-language-server",
+              "--stdio"
+            ],
+            "windows": [
+              "{tools}\\ts-lsp\\node_modules\\.bin\\typescript-language-server.cmd",
+              "--stdio"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "mingw-w64",
+      "name": "MinGW-w64 (Windows cross-compiler)",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "Builds Windows .exe programs from C and C++ on Linux, used when packaging C/C++ apps for Windows.",
+      "dependencies": [
+        "c-cpp"
+      ],
+      "size": {
+        "download_mb": 120,
+        "disk_mb": 600
+      },
+      "toolchain": {
+        "check": {
+          "all": "x86_64-w64-mingw32-g++ --version"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "mingw-w64"
+            ],
+            "dnf": [
+              "mingw64-gcc-c++"
+            ]
+          },
+          "macos": {
+            "brew": [
+              "mingw-w64"
+            ]
+          }
+        },
+        "manual_url": "https://www.mingw-w64.org/downloads/"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "nsis",
+      "name": "NSIS (Windows installers)",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "NSIS builds the Windows .exe installers in Build \u2192 Package\u2026. It runs on Linux too, so Windows installers can be made from Mint.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 5,
+        "disk_mb": 20
+      },
+      "toolchain": {
+        "check": {
+          "all": "makensis -VERSION"
+        },
+        "install": {
+          "linux": {
+            "apt": [
+              "nsis"
+            ],
+            "dnf": [
+              "mingw32-nsis"
+            ]
+          },
+          "windows": {
+            "winget": [
+              "NSIS.NSIS"
+            ]
+          },
+          "macos": {
+            "brew": [
+              "makensis"
+            ]
+          }
+        },
+        "manual_url": "https://nsis.sourceforge.io/Download"
+      }
+    },
+    {
+      "schema": 1,
+      "id": "lsp-php",
+      "name": "PHP Language Server (Phpactor)",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "Smart completion, hover help, go to definition and rename for PHP using Phpactor (a single .phar file in Py Design Studio's tools folder).",
+      "dependencies": [
+        "php"
+      ],
+      "size": {
+        "download_mb": 5,
+        "disk_mb": 20
+      },
+      "toolchain": {
+        "check": {
+          "all": "php {tools}/phpactor.phar --version",
+          "windows": "php {tools}\\phpactor.phar --version"
+        },
+        "install": {
+          "linux": {
+            "script": "mkdir -p {tools} && curl -fL -o {tools}/phpactor.phar https://github.com/phpactor/phpactor/releases/latest/download/phpactor.phar"
+          },
+          "macos": {
+            "script": "mkdir -p {tools} && curl -fL -o {tools}/phpactor.phar https://github.com/phpactor/phpactor/releases/latest/download/phpactor.phar"
+          },
+          "windows": {
+            "script": "mkdir {tools} 2>nul & curl -fL -o {tools}\\phpactor.phar https://github.com/phpactor/phpactor/releases/latest/download/phpactor.phar"
+          }
+        },
+        "manual_url": "https://phpactor.readthedocs.io/"
+      },
+      "provides": {
+        "lsp": {
+          "languages": [
+            "php"
+          ],
+          "command": {
+            "all": [
+              "php",
+              "{tools}/phpactor.phar",
+              "language-server"
+            ],
+            "windows": [
+              "php",
+              "{tools}\\phpactor.phar",
+              "language-server"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "lsp-python",
+      "name": "Python Language Server & Debugger",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "Smart completion, hover help, go to definition, rename and live error checking for Python (python-lsp-server + pyflakes), plus the debugpy debugger. Installs into Py Design Studio's own tools folder, so your projects stay untouched.",
+      "dependencies": [
+        "python"
+      ],
+      "size": {
+        "download_mb": 15,
+        "disk_mb": 60
+      },
+      "toolchain": {
+        "check": {
+          "all": "{tools}/python-tools/bin/python -c \"import pylsp, debugpy\"",
+          "windows": "{tools}\\python-tools\\Scripts\\python.exe -c \"import pylsp, debugpy\""
+        },
+        "install": {
+          "linux": {
+            "script": "python3 -m venv {tools}/python-tools && {tools}/python-tools/bin/pip install -q --upgrade python-lsp-server pyflakes autopep8 debugpy"
+          },
+          "macos": {
+            "script": "python3 -m venv {tools}/python-tools && {tools}/python-tools/bin/pip install -q --upgrade python-lsp-server pyflakes autopep8 debugpy"
+          },
+          "windows": {
+            "script": "python -m venv {tools}\\python-tools && {tools}\\python-tools\\Scripts\\pip install -q --upgrade python-lsp-server pyflakes autopep8 debugpy"
+          }
+        },
+        "manual_url": "https://github.com/python-lsp/python-lsp-server"
+      },
+      "provides": {
+        "lsp": {
+          "languages": [
+            "python"
+          ],
+          "command": {
+            "all": [
+              "{tools}/python-tools/bin/pylsp"
+            ],
+            "windows": [
+              "{tools}\\python-tools\\Scripts\\pylsp.exe"
+            ]
+          }
+        },
+        "debug": {
+          "type": "debugpy",
+          "languages": [
+            "python"
+          ],
+          "adapter": {
+            "all": [
+              "{tools}/python-tools/bin/python",
+              "-m",
+              "debugpy.adapter"
+            ],
+            "windows": [
+              "{tools}\\python-tools\\Scripts\\python.exe",
+              "-m",
+              "debugpy.adapter"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "qt-designer",
+      "name": "Qt Designer",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "Qt's drag-and-drop window designer for .ui forms (Python with PySide6 and C++ with Qt). Double-click a .ui file in Py Design Studio to open it. Installed from PySide6 into Py Design Studio's own tools folder, so it works the same on Linux, Windows and macOS.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 180,
+        "disk_mb": 600
+      },
+      "detect": {
+        "file_types": [
+          ".ui"
+        ]
+      },
+      "toolchain": {
+        "check": {
+          "all": "{tools}/qt-designer/bin/python -c \"import PySide6.QtUiTools\"",
+          "windows": "{tools}\\qt-designer\\Scripts\\python.exe -c \"import PySide6.QtUiTools\""
+        },
+        "install": {
+          "linux": {
+            "script": "python3 -m venv {tools}/qt-designer && {tools}/qt-designer/bin/pip install -q --upgrade pyside6"
+          },
+          "macos": {
+            "script": "python3 -m venv {tools}/qt-designer && {tools}/qt-designer/bin/pip install -q --upgrade pyside6"
+          },
+          "windows": {
+            "script": "python -m venv {tools}\\qt-designer && {tools}\\qt-designer\\Scripts\\pip install -q --upgrade pyside6"
+          }
+        },
+        "manual_url": "https://doc.qt.io/qt-6/qtdesigner-manual.html"
+      },
+      "provides": {
+        "designer": {
+          "forms": [
+            ".ui"
+          ],
+          "command": {
+            "all": [
+              "{tools}/qt-designer/bin/pyside6-designer"
+            ],
+            "windows": [
+              "{tools}\\qt-designer\\Scripts\\pyside6-designer.exe"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "lsp-rust",
+      "name": "Rust Language Server (rust-analyzer)",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "Smart completion, hover help, go to definition, rename and live error checking for Rust using rust-analyzer (added through rustup).",
+      "dependencies": [
+        "rust"
+      ],
+      "size": {
+        "download_mb": 20,
+        "disk_mb": 80
+      },
+      "toolchain": {
+        "check": {
+          "all": "rust-analyzer --version"
+        },
+        "install": {
+          "linux": {
+            "script": "rustup component add rust-analyzer"
+          },
+          "macos": {
+            "script": "rustup component add rust-analyzer"
+          },
+          "windows": {
+            "script": "rustup component add rust-analyzer"
+          }
+        },
+        "manual_url": "https://rust-analyzer.github.io/"
+      },
+      "provides": {
+        "lsp": {
+          "languages": [
+            "rust"
+          ],
+          "command": {
+            "all": [
+              "rust-analyzer"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "scene-builder",
+      "name": "Scene Builder (JavaFX)",
+      "version": "1.0.0",
+      "category": "Tools",
+      "publisher": "Wolfman-OG",
+      "description": "Gluon Scene Builder, the drag-and-drop designer for JavaFX .fxml forms. Double-click a .fxml file in Py Design Studio to open it. Linux: installed from Flathub for your user (no password).",
+      "dependencies": [
+        "javafx"
+      ],
+      "size": {
+        "download_mb": 120,
+        "disk_mb": 320
+      },
+      "detect": {
+        "file_types": [
+          ".fxml"
+        ]
+      },
+      "toolchain": {
+        "check": {
+          "linux": "flatpak info com.gluonhq.SceneBuilder",
+          "windows": "cmd /c if exist \"%LOCALAPPDATA%\\SceneBuilder\\SceneBuilder.exe\" (exit 0) else (exit 1)",
+          "macos": "test -d /Applications/SceneBuilder.app"
+        },
+        "install": {
+          "linux": {
+            "script": "flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo && flatpak install --user -y --noninteractive flathub com.gluonhq.SceneBuilder"
+          },
+          "windows": {
+            "winget": [
+              "Gluon.SceneBuilder"
+            ]
+          },
+          "macos": {
+            "brew": [
+              "--cask",
+              "scenebuilder"
+            ]
+          }
+        },
+        "manual_url": "https://gluonhq.com/products/scene-builder/"
+      },
+      "provides": {
+        "designer": {
+          "forms": [
+            ".fxml"
+          ],
+          "command": {
+            "linux": [
+              "flatpak",
+              "run",
+              "com.gluonhq.SceneBuilder"
+            ],
+            "windows": [
+              "cmd",
+              "/c",
+              "start",
+              "",
+              "%LOCALAPPDATA%\\SceneBuilder\\SceneBuilder.exe"
+            ],
+            "macos": [
+              "open",
+              "-a",
+              "SceneBuilder"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "theme-high-contrast",
+      "name": "High Contrast Dark",
+      "version": "1.0.0",
+      "category": "Themes",
+      "publisher": "Wolfman-OG",
+      "description": "A high-contrast black theme for maximum readability.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 0,
+        "disk_mb": 0
+      },
+      "theme": {
+        "base": "dark",
+        "qt": {
+          "window": "#000000",
+          "base": "#000000",
+          "alt": "#0b0b0b",
+          "text": "#ffffff",
+          "muted": "#c8c8c8",
+          "button": "#1a1a1a",
+          "highlight": "#0f4a85",
+          "border": "#6fc3df",
+          "activity": "#000000",
+          "tab": "#000000",
+          "tab_active": "#000000"
+        },
+        "monaco": {
+          "base": "hc-black",
+          "inherit": true,
+          "rules": [],
+          "colors": {}
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "theme-monokai",
+      "name": "Monokai",
+      "version": "1.0.0",
+      "category": "Themes",
+      "publisher": "Wolfman-OG",
+      "description": "The classic Monokai dark colour theme.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 0,
+        "disk_mb": 0
+      },
+      "theme": {
+        "base": "dark",
+        "qt": {
+          "window": "#272822",
+          "base": "#272822",
+          "alt": "#3e3d32",
+          "text": "#f8f8f2",
+          "muted": "#90908a",
+          "button": "#3e3d32",
+          "highlight": "#49483e",
+          "border": "#3e3d32",
+          "activity": "#1e1f1c",
+          "tab": "#34352f",
+          "tab_active": "#272822"
+        },
+        "monaco": {
+          "base": "vs-dark",
+          "inherit": true,
+          "rules": [
+            {
+              "token": "comment",
+              "foreground": "75715e",
+              "fontStyle": "italic"
+            },
+            {
+              "token": "keyword",
+              "foreground": "f92672"
+            },
+            {
+              "token": "string",
+              "foreground": "e6db74"
+            },
+            {
+              "token": "number",
+              "foreground": "ae81ff"
+            },
+            {
+              "token": "type",
+              "foreground": "66d9ef",
+              "fontStyle": "italic"
+            },
+            {
+              "token": "type.identifier",
+              "foreground": "a6e22e"
+            },
+            {
+              "token": "variable.predefined",
+              "foreground": "fd971f"
+            }
+          ],
+          "colors": {
+            "editor.background": "#272822",
+            "editor.foreground": "#f8f8f2",
+            "editor.lineHighlightBackground": "#3e3d32",
+            "editor.selectionBackground": "#49483e",
+            "editorCursor.foreground": "#f8f8f0",
+            "editorLineNumber.foreground": "#90908a"
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "id": "theme-solarized-light",
+      "name": "Solarized Light",
+      "version": "1.0.0",
+      "category": "Themes",
+      "publisher": "Wolfman-OG",
+      "description": "Solarized Light: a soft, low-contrast light theme.",
+      "dependencies": [],
+      "size": {
+        "download_mb": 0,
+        "disk_mb": 0
+      },
+      "theme": {
+        "base": "light",
+        "qt": {
+          "window": "#eee8d5",
+          "base": "#fdf6e3",
+          "alt": "#eee8d5",
+          "text": "#586e75",
+          "muted": "#93a1a1",
+          "button": "#eee8d5",
+          "highlight": "#e4ddc8",
+          "border": "#d3cbb7",
+          "activity": "#073642",
+          "tab": "#eee8d5",
+          "tab_active": "#fdf6e3"
+        },
+        "monaco": {
+          "base": "vs",
+          "inherit": true,
+          "rules": [
+            {
+              "token": "comment",
+              "foreground": "93a1a1",
+              "fontStyle": "italic"
+            },
+            {
+              "token": "keyword",
+              "foreground": "859900"
+            },
+            {
+              "token": "string",
+              "foreground": "2aa198"
+            },
+            {
+              "token": "number",
+              "foreground": "d33682"
+            },
+            {
+              "token": "type",
+              "foreground": "b58900"
+            }
+          ],
+          "colors": {
+            "editor.background": "#fdf6e3",
+            "editor.foreground": "#657b83",
+            "editor.lineHighlightBackground": "#eee8d5",
+            "editor.selectionBackground": "#e4ddc8",
+            "editorLineNumber.foreground": "#93a1a1"
+          }
+        }
+      }
+    }
+  ]
+}
